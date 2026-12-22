@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FinWise AI{% endblock %} · Money, with clarity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="{% if session.get('user_id') %}app-body{% endif %}">
+{% if session.get('user_id') %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">F</span><span>finwise<span class="brand-ai">.ai</span></span></a>
+    <div class="side-label">WORKSPACE</div>
+    <nav class="side-nav">
+      <a class="{% if request.endpoint=='dashboard' %}active{% endif %}" href="{{ url_for('dashboard') }}"><span>◫</span> Overview</a>
+      <a class="{% if request.endpoint=='transactions' %}active{% endif %}" href="{{ url_for('transactions') }}"><span>↕</span> Money log</a>
+      <a class="{% if request.endpoint=='goals' %}active{% endif %}" href="{{ url_for('goals') }}"><span>◎</span> Savings goals</a>
+      <a class="{% if request.endpoint=='decision_lab' %}active{% endif %}" href="{{ url_for('decision_lab') }}"><span>✳</span> Decision Lab <em>NEW</em></a>
+      <a class="{% if request.endpoint=='insights' %}active{% endif %}" href="{{ url_for('insights') }}"><span>⌁</span> Money insights</a>
+    </nav>
+    <div class="sidebar-bottom">
+      <div class="side-tip"><span class="tip-orb">✦</span><b>A little clarity goes a long way.</b><p>Small decisions shape your bigger picture.</p></div>
+      <a class="side-logout" href="{{ url_for('logout') }}">↗ &nbsp; Sign out</a>
+    </div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <div class="crumb">Your money space <span>/</span> <b>{% block crumb %}Overview{% endblock %}</b></div>
+      <div class="top-user"><span class="status-dot"></span><span>{{ session.get('user_name','Member') }}</span><div class="avatar">{{ session.get('user_name','M')[0]|upper }}</div></div>
+    </header>
+    <section class="page-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}<button onclick="this.parentElement.remove()">×</button></div>{% endfor %}{% endif %}
+      {% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+    <footer class="app-footer">FinWise AI <span>·</span> Estimates are educational and depend on the information you enter.</footer>
+  </main>
+</div>
+{% else %}
+{% block public_content %}{% endblock %}
+{% endif %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body></html>

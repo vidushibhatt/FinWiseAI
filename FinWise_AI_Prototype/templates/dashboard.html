@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Overview{% endblock %}{% block crumb %}Overview{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="section-kicker">YOUR FINANCIAL SNAPSHOT</div><h1>Good day, {{ session.get('user_name','there').split(' ')[0] }} <span class="wave">✦</span></h1><p>Here's the shape of your money right now. Small steps count.</p></div><a class="btn btn-dark" href="{{ url_for('transactions') }}">+ Add money entry</a></div>
+<div class="dashboard-grid">
+  <div class="metric-card dark-metric"><div class="metric-top"><span>ESTIMATED MONTHLY BALANCE</span><span class="metric-dot">●</span></div><div class="metric-value">{{ money(balance) }}</div><div class="metric-foot"><span class="metric-chip">{{ health }} picture</span><span>Income − outflow</span></div><div class="metric-decoration">₹</div></div>
+  <div class="metric-card"><div class="metric-top"><span>MONTHLY INCOME</span><span class="metric-icon income-icon">↗</span></div><div class="metric-value">{{ money(totals.income) }}</div><div class="metric-foot"><span class="subtle">Normalized monthly estimate</span></div></div>
+  <div class="metric-card"><div class="metric-top"><span>MONTHLY OUTFLOW</span><span class="metric-icon expense-icon">↘</span></div><div class="metric-value">{{ money(outflow) }}</div><div class="metric-foot"><span class="subtle">Expenses + commitments</span></div></div>
+  <div class="metric-card"><div class="metric-top"><span>SAVINGS RATE</span><span class="metric-icon goal-icon">◎</span></div><div class="metric-value">{{ "%.1f"|format(savings_rate) }}<small>%</small></div><div class="metric-foot"><span class="subtle">Based on positive monthly balance</span></div></div>
+</div>
+<div class="content-grid">
+  <div class="panel"><div class="panel-heading"><div><span class="section-kicker">WHERE IT GOES</span><h2>Outflow breakdown</h2></div><a class="small-link" href="{{ url_for('insights') }}">View insights ↗</a></div>
+    {% if categories %}<div class="category-list">{% for c in categories %}<div class="category-item"><div class="category-label"><span>{{ c.name }}</span><b>{{ money(c.amount) }}</b></div><div class="bar-track"><i style="width:{{ c.width }}%"></i></div></div>{% endfor %}</div>{% else %}<div class="empty-state"><div>⌁</div><b>Your money story starts here.</b><p>Add expenses or commitments to see your outflow picture.</p><a href="{{ url_for('transactions') }}">Add your first entry ↗</a></div>{% endif %}
+  </div>
+  <div class="panel goals-panel"><div class="panel-heading"><div><span class="section-kicker">FUTURE YOU</span><h2>Savings goals</h2></div><a class="small-link" href="{{ url_for('goals') }}">All goals ↗</a></div>
+    {% if goals %}{% for g in goals[:3] %}<div class="goal-mini"><div class="goal-mini-top"><b>{{ g.title }}</b><span>{{ "%.0f"|format(g.progress) }}%</span></div><div class="bar-track goal-track"><i style="width:{{ g.progress }}%"></i></div><div class="goal-mini-foot"><span>{{ money(g.saved) }} saved</span><span>of {{ money(g.target) }}</span></div></div>{% endfor %}{% else %}<div class="empty-state compact"><div>◎</div><b>Give a goal a name.</b><p>Start a fund for something that matters to you.</p><a href="{{ url_for('goals') }}">Create a goal ↗</a></div>{% endif %}
+  </div>
+</div>
+<div class="panel recent-panel"><div class="panel-heading"><div><span class="section-kicker">THE LATEST MOVES</span><h2>Recent money log</h2></div><a class="small-link" href="{{ url_for('transactions') }}">See all entries ↗</a></div>
+{% if recent %}<div class="table-wrap"><table><thead><tr><th>ENTRY</th><th>CATEGORY</th><th>DATE</th><th>FREQUENCY</th><th class="right">AMOUNT</th></tr></thead><tbody>{% for r in recent %}<tr><td><span class="entry-dot {{ r.kind }}"></span><b>{{ r.title }}</b></td><td>{{ r.category }}</td><td>{{ r.entry_date }}</td><td>{{ r.frequency }}</td><td class="right amount-{{ r.kind }}">{{ '+' if r.kind=='income' else '−' }}{{ money(r.amount) }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-inline">No entries yet. <a href="{{ url_for('transactions') }}">Add your first income or expense.</a></div>{% endif %}</div>
+<div class="dashboard-bottom"><div class="bottom-note"><span>✦</span><div><b>One honest number is better than ten guesses.</b><p>Your balance is an estimate based on the information you have entered.</p></div></div><a class="btn btn-lime" href="{{ url_for('decision_lab') }}">Explore a decision <span>↗</span></a></div>
+{% endblock %}

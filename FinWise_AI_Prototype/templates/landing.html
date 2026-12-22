@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}A smarter way to think about money{% endblock %}
+{% block public_content %}
+<div class="landing">
+  <nav class="landing-nav wrap">
+    <a class="brand" href="/"><span class="brand-mark">F</span><span>finwise<span class="brand-ai">.ai</span></span></a>
+    <div class="landing-links"><a href="#how">How it works</a><a href="#difference">The difference</a><a href="#features">Features</a></div>
+    <div class="nav-actions"><a class="login-link" href="{{ url_for('signin') }}">Sign in</a><a class="btn btn-dark btn-small" href="{{ url_for('signup') }}">Get started <span>↗</span></a></div>
+  </nav>
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="pulse"></span> YOUR PERSONAL FINANCIAL COMPASS</div>
+      <h1>Make money<br>decisions with <span>clarity.</span></h1>
+      <p class="hero-lede">Your money has a story. See where it goes, understand what comes next, and explore a decision before it becomes a commitment.</p>
+      <div class="hero-actions"><a class="btn btn-lime" href="{{ url_for('signup') }}">Build your money picture <span>↗</span></a><a class="text-link" href="#how">See how it works <span>↓</span></a></div>
+      <div class="trust-line"><div class="trust-avatars"><i>U</i><i>₹</i><i>✦</i></div><span>Built for students & the next generation</span></div>
+    </div>
+    <div class="hero-art">
+      <div class="art-glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="hero-card balance-card">
+        <div class="mini-card-top"><span>YOUR MONTHLY PICTURE</span><span class="live-tag">● LIVE PREVIEW</span></div>
+        <div class="balance-label">Available after commitments</div><div class="hero-balance">₹18,450<span> ↗</span></div>
+        <div class="mini-bars"><i style="height:72%"></i><i style="height:48%"></i><i style="height:62%"></i><i style="height:39%"></i><i style="height:82%"></i><i style="height:58%"></i><i style="height:92%"></i><i style="height:68%"></i><i style="height:78%"></i><i style="height:55%"></i><i style="height:88%"></i><i style="height:70%"></i></div>
+        <div class="mini-legend"><span><i class="legend-lime"></i> Income</span><span><i class="legend-white"></i> Outflow</span></div>
+      </div>
+      <div class="floating-card decision-float"><div class="float-icon">✳</div><div><small>DECISION LAB</small><b>Can I afford this?</b><span>Explore before you spend</span></div><span class="float-arrow">↗</span></div>
+      <div class="floating-card goal-float"><div class="goal-ring"><b>68%</b></div><div><small>YOUR NEXT MILESTONE</small><b>New laptop fund</b><span>You're getting closer.</span></div></div>
+      <div class="sparkle s1">✦</div><div class="sparkle s2">✧</div>
+    </div>
+    <div class="hero-bottom-note"><span>01 / 03</span><div></div><span>LESS GUESSING. MORE KNOWING.</span></div>
+  </section>
+  <section class="ticker"><div>TRACK WITH PURPOSE <b>✳</b> THINK AHEAD <b>✳</b> BUILD YOUR BUFFER <b>✳</b> CHOOSE WITH CLARITY <b>✳</b> TRACK WITH PURPOSE <b>✳</b> THINK AHEAD <b>✳</b></div></section>
+  <section class="section wrap" id="how"><div class="section-kicker">A BETTER MONEY HABIT</div><h2>From scattered numbers<br>to <span>one clear picture.</span></h2><p class="section-intro">No complicated spreadsheets. No financial jargon. Just a simple way to connect today's choices with tomorrow's plans.</p>
+    <div class="steps-grid"><article><div class="step-num">01</div><div class="step-icon">↗</div><h3>Bring it together</h3><p>Add your income, everyday expenses, recurring payments and savings goals in one private workspace.</p></article><article><div class="step-num">02</div><div class="step-icon">⌁</div><h3>See the real picture</h3><p>Understand your estimated monthly balance and where your money is flowing.</p></article><article><div class="step-num">03</div><div class="step-icon">✳</div><h3>Test a decision</h3><p>Explore a purchase, subscription or EMI and compare it with your current cash flow.</p></article></div>
+  </section>
+  <section class="difference" id="difference"><div class="wrap difference-inner"><div><div class="section-kicker light">THE FINWISE DIFFERENCE</div><h2>Not another expense tracker.<br><span>A decision companion.</span></h2><p>Most tools tell you what you already spent. FinWise helps you think through what you are about to spend.</p><a class="btn btn-lime" href="{{ url_for('signup') }}">Try the Decision Lab <span>↗</span></a></div><div class="compare-panel"><div class="compare-head"><span>YOUR NEXT DECISION</span><span class="compare-pill">WHAT IF?</span></div><div class="compare-question">A new monthly subscription<br><b>₹1,499 / month</b></div><div class="compare-row"><span>Before decision</span><b>₹18,450</b></div><div class="compare-row"><span>After decision</span><b class="after">₹16,951</b></div><div class="compare-meter"><i></i></div><div class="compare-foot"><span>Estimated monthly difference</span><b>−₹1,499</b></div><small class="assumption">Illustrative example · not a prediction</small></div></div></section>
+  <section class="section wrap feature-section" id="features"><div class="section-kicker">YOUR MONEY TOOLKIT</div><h2>Small tools. <span>Smarter choices.</span></h2><div class="feature-grid"><div class="feature-tile wide"><div class="feature-icon">✳</div><div><h3>Decision Lab</h3><p>Try hypothetical purchases and recurring costs against your current estimated balance.</p></div><span class="tile-number">01</span></div><div class="feature-tile"><div class="feature-icon">◎</div><h3>Goal runway</h3><p>See how much is left to reach the next milestone.</p><span class="tile-number">02</span></div><div class="feature-tile"><div class="feature-icon">⌁</div><h3>Money insights</h3><p>Understand your biggest outflows and savings rhythm.</p><span class="tile-number">03</span></div><div class="feature-tile"><div class="feature-icon">↕</div><h3>Money log</h3><p>Keep income, expenses and commitments organized.</p><span class="tile-number">04</span></div><div class="feature-tile"><div class="feature-icon">⇩</div><h3>Your data, exportable</h3><p>Download your entries as a CSV whenever you need.</p><span class="tile-number">05</span></div></div></section>
+  <section class="closing"><div class="wrap closing-inner"><div class="section-kicker light">YOUR NEXT CHAPTER STARTS HERE</div><h2>Give every rupee<br>a little more <span>direction.</span></h2><a class="btn btn-lime" href="{{ url_for('signup') }}">Create your free space <span>↗</span></a><p>No bank connection. No payment access. Just your numbers, your choices.</p></div></section>
+  <footer class="landing-footer wrap"><a class="brand" href="/"><span class="brand-mark">F</span><span>finwise<span class="brand-ai">.ai</span></span></a><span>© {{ current_year }} FinWise AI · Built for financial clarity.</span><span>Educational decision support only.</span></footer>
+</div>
+{% endblock %}
